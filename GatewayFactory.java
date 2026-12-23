@@ -1,12 +1,14 @@
 public class GatewayFactory {
-    public static PaymentGateway createGateway(GatewayType gatewayType, IBankingSystem ibankingsystem, PaymentRequest paymentRequest) {
+    public PaymentGateway createGateway(GatewayType gatewayType) {
+        if (gatewayType == null) {
+            throw new IllegalArgumentException("Gateway type must not be null");
+        }
+
         switch (gatewayType) {
             case PAYTM:
-                return new PaytmGateway(ibankingsystem, paymentRequest);
-            case PHONEPE:
-                return new PhonePeGateway(ibankingsystem, paymentRequest);
-            case GOOGLE_PAY:
-                return new GooglePayGateway(ibankingsystem, paymentRequest);
+                return new PaytmGateway(new PaytmBankingSystem());
+            case RAZORPAY:
+                return new RazorpayGateway(new RazorPayBankingSystem());
             default:
                 throw new IllegalArgumentException("Invalid gateway type: " + gatewayType);
         }

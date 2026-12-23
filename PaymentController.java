@@ -1,23 +1,14 @@
-public class PaymentController {
-    private IBankingSystem bankingSystem;
+import java.util.Objects;
 
-    public PaymentController(GatewayType gatewayType) {
-        switch (gatewayType) {
-            case PAYTM:
-                bankingSystem = new PaytmBankingSystem();
-                break;
-            case PHONEPE:
-                bankingSystem = new PhonePeBankingSystem();
-                break;
-            case GOOGLE_PAY:
-                bankingSystem = new GooglePayBankingSystem();
-                break;
-            default:
-                throw new IllegalArgumentException("Unsupported gateway type");
-        }
+public class PaymentController {
+    private final PaymentService paymentService;
+
+    public PaymentController(PaymentService paymentService) {
+        this.paymentService =
+                Objects.requireNonNull(paymentService, "paymentService must not be null");
     }
 
-    public void processPayment(PaymentRequest paymentRequest) {
-        bankingSystem.processPayment(paymentRequest);
+    public void handlePayment(GatewayType gatewayType, PaymentRequest paymentRequest) {
+        paymentService.processPayment(gatewayType, paymentRequest);
     }
 }

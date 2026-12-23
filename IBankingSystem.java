@@ -1,3 +1,3 @@
-public interfacr IBankingSystem {
+public interface IBankingSystem {
     void processPayment(PaymentRequest paymentRequest);
 }

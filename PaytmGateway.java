@@ -1,21 +1,30 @@
+import java.util.Objects;
+
 public class PaytmGateway implements PaymentGateway {
-    public PaytmGateway(IBankingSystem ibankingsystem, PaymentRequest paymentRequest) {
-        super(ibankingsystem, paymentRequest);
+    private final IBankingSystem bankingSystem;
+
+    public PaytmGateway(IBankingSystem bankingSystem) {
+        this.bankingSystem = Objects.requireNonNull(bankingSystem, "bankingSystem must not be null");
     }
 
     @Override
-    private void initiate(PaymentRequest paymentRequest) {
-        // Implementation for initiating payment with Paytm
-        
+    public void processPayment(PaymentRequest paymentRequest) {
+        Objects.requireNonNull(paymentRequest, "paymentRequest must not be null");
+        validate(paymentRequest);
+        initiate(paymentRequest);
+        confirm(paymentRequest);
     }
 
-    @Override
     private void validate(PaymentRequest paymentRequest) {
-        // Implementation for validating payment request with Paytm
+        System.out.println("Validating payment request for Paytm");
     }
 
-    @Override
+    private void initiate(PaymentRequest paymentRequest) {
+        System.out.println("Initiating payment with Paytm");
+        bankingSystem.processPayment(paymentRequest);
+    }
+
     private void confirm(PaymentRequest paymentRequest) {
-        // Implementation for confirming payment with Paytm
+        System.out.println("Confirming payment for Paytm");
     }
 }

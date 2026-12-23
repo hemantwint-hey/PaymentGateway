@@ -1,21 +1,30 @@
+import java.util.Objects;
+
 public class RazorpayGateway implements PaymentGateway {
-    public RazorpayGateway(IBankingSystem ibankingsystem, PaymentRequest paymentRequest) {
-        super(ibankingsystem, paymentRequest);
+    private final IBankingSystem bankingSystem;
+
+    public RazorpayGateway(IBankingSystem bankingSystem) {
+        this.bankingSystem = Objects.requireNonNull(bankingSystem, "bankingSystem must not be null");
     }
 
     @Override
-    private void initiate(PaymentRequest paymentRequest) {
-        // Implementation for initiating payment with Razorpay
-        
+    public void processPayment(PaymentRequest paymentRequest) {
+        Objects.requireNonNull(paymentRequest, "paymentRequest must not be null");
+        validate(paymentRequest);
+        initiate(paymentRequest);
+        confirm(paymentRequest);
     }
 
-    @Override
     private void validate(PaymentRequest paymentRequest) {
-        // Implementation for validating payment request with Razorpay
+        System.out.println("Validating payment request for Razorpay");
     }
 
-    @Override
+    private void initiate(PaymentRequest paymentRequest) {
+        System.out.println("Initiating payment with Razorpay");
+        bankingSystem.processPayment(paymentRequest);
+    }
+
     private void confirm(PaymentRequest paymentRequest) {
-        // Implementation for confirming payment with Razorpay
+        System.out.println("Confirming payment for Razorpay");
     }
 }
